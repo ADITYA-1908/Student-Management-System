@@ -1,0 +1,28 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <a routerLink="/" class="brand-link">
+        <span class="brand-icon">🎓</span>
+        <span class="brand-text">Student Management</span>
+      </a>
+    </div>
+
+    <button class="navbar-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="navbar-menu" [class.active]="isMenuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()" class="nav-link">
+        Home
+      </a>
+      <a routerLink="/students" routerLinkActive="active" (click)="closeMenu()" class="nav-link">
+        Students
+      </a>
+      <a routerLink="/add-student" routerLinkActive="active" (click)="closeMenu()" class="nav-link">
+        Add Student
+      </a>
+    </div>
+  </div>
+</nav>

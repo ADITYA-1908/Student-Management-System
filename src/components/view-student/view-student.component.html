@@ -1,0 +1,100 @@
+<div class="view-container" *ngIf="student">
+  <div class="view-header">
+    <button (click)="goBack()" class="back-button">
+      ← Back to List
+    </button>
+    <h1 class="page-title">Student Details</h1>
+  </div>
+
+  <div class="student-card">
+    <div class="card-header">
+      <div class="student-avatar">
+        <span class="avatar-text">{{ student.firstName.charAt(0) }}{{ student.lastName.charAt(0) }}</span>
+      </div>
+      <div class="student-main-info">
+        <h2 class="student-name">{{ student.firstName }} {{ student.lastName }}</h2>
+        <p class="student-email">{{ student.email }}</p>
+        <span class="status-badge" [class.active]="student.status === 'Active'" [class.inactive]="student.status === 'Inactive'">
+          {{ student.status }}
+        </span>
+      </div>
+    </div>
+
+    <div class="card-divider"></div>
+
+    <div class="details-section">
+      <div class="detail-row">
+        <div class="detail-item">
+          <span class="detail-icon">👤</span>
+          <div class="detail-content">
+            <span class="detail-label">Full Name</span>
+            <span class="detail-value">{{ student.firstName }} {{ student.lastName }}</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon">📧</span>
+          <div class="detail-content">
+            <span class="detail-label">Email Address</span>
+            <span class="detail-value">{{ student.email }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-item">
+          <span class="detail-icon">📞</span>
+          <div class="detail-content">
+            <span class="detail-label">Phone Number</span>
+            <span class="detail-value">{{ student.phoneNumber }}</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon">🎂</span>
+          <div class="detail-content">
+            <span class="detail-label">Age</span>
+            <span class="detail-value">{{ student.age }} years</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-item">
+          <span class="detail-icon">📚</span>
+          <div class="detail-content">
+            <span class="detail-label">Course</span>
+            <span class="detail-value">{{ student.course }}</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon">📅</span>
+          <div class="detail-content">
+            <span class="detail-label">Enrollment Date</span>
+            <span class="detail-value">{{ student.enrollmentDate }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-item full-width">
+          <span class="detail-icon">🏠</span>
+          <div class="detail-content">
+            <span class="detail-label">Address</span>
+            <span class="detail-value">{{ student.address }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-actions">
+      <button (click)="editStudent()" class="btn btn-edit">
+        ✏️ Edit Student
+      </button>
+      <button (click)="deleteStudent()" class="btn btn-delete">
+        🗑️ Delete Student
+      </button>
+    </div>
+  </div>
+</div>

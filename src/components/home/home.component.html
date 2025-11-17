@@ -1,0 +1,101 @@
+<div class="home-container">
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Student Management System</h1>
+      <p class="hero-subtitle">
+        Manage your students efficiently with our comprehensive management platform.
+        Track enrollment, update information, and monitor student status all in one place.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/add-student" class="btn btn-primary">
+          Add New Student
+        </a>
+        <a routerLink="/students" class="btn btn-secondary">
+          View All Students
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-section">
+    <h2 class="section-title">Overview Statistics</h2>
+    <div class="stats-grid">
+      <div class="stat-card total">
+        <div class="stat-icon">👥</div>
+        <div class="stat-content">
+          <div class="stat-value">{{ totalStudents }}</div>
+          <div class="stat-label">Total Students</div>
+        </div>
+      </div>
+
+      <div class="stat-card active">
+        <div class="stat-icon">✅</div>
+        <div class="stat-content">
+          <div class="stat-value">{{ activeStudents }}</div>
+          <div class="stat-label">Active Students</div>
+        </div>
+      </div>
+
+      <div class="stat-card inactive">
+        <div class="stat-icon">⏸️</div>
+        <div class="stat-content">
+          <div class="stat-value">{{ inactiveStudents }}</div>
+          <div class="stat-label">Inactive Students</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-section">
+    <h2 class="section-title">Key Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <h3 class="feature-title">Easy Management</h3>
+        <p class="feature-description">
+          Add, edit, and delete student records with a user-friendly interface
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3 class="feature-title">Smart Search</h3>
+        <p class="feature-description">
+          Quickly find students with advanced search and filter capabilities
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3 class="feature-title">Sortable Data</h3>
+        <p class="feature-description">
+          Sort student data by any column to analyze information effectively
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💾</div>
+        <h3 class="feature-title">Local Storage</h3>
+        <p class="feature-description">
+          All data is saved locally and persists even after page refresh
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3 class="feature-title">Responsive Design</h3>
+        <p class="feature-description">
+          Access the system seamlessly from any device - desktop, tablet, or mobile
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">✨</div>
+        <h3 class="feature-title">Modern UI</h3>
+        <p class="feature-description">
+          Clean and intuitive interface designed for optimal user experience
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

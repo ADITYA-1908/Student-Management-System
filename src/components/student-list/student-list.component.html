@@ -1,0 +1,104 @@
+<div class="student-list-container">
+  <div class="header-section">
+    <h1 class="page-title">Student Directory</h1>
+    <p class="page-subtitle">Manage and view all enrolled students</p>
+  </div>
+
+  <div class="controls-section">
+    <div class="search-box">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (input)="onSearch()"
+        placeholder="Search by name, email, or course..."
+        class="search-input"
+      />
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="filter-box">
+      <label for="statusFilter" class="filter-label">Status:</label>
+      <select
+        id="statusFilter"
+        [(ngModel)]="filterStatus"
+        (change)="onFilterChange()"
+        class="filter-select"
+      >
+        <option value="All">All Students</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="results-info">
+    <span class="results-count">Showing {{ filteredStudents.length }} of {{ students.length }} students</span>
+  </div>
+
+  <div class="table-container" *ngIf="filteredStudents.length > 0; else noStudents">
+    <table class="students-table">
+      <thead>
+        <tr>
+          <th (click)="onSort('firstName')" class="sortable">
+            Name {{ getSortIcon('firstName') }}
+          </th>
+          <th (click)="onSort('email')" class="sortable">
+            Email {{ getSortIcon('email') }}
+          </th>
+          <th (click)="onSort('age')" class="sortable">
+            Age {{ getSortIcon('age') }}
+          </th>
+          <th (click)="onSort('course')" class="sortable">
+            Course {{ getSortIcon('course') }}
+          </th>
+          <th (click)="onSort('enrollmentDate')" class="sortable">
+            Enrollment Date {{ getSortIcon('enrollmentDate') }}
+          </th>
+          <th (click)="onSort('status')" class="sortable">
+            Status {{ getSortIcon('status') }}
+          </th>
+          <th class="actions-column">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of filteredStudents" class="student-row">
+          <td class="student-name">
+            <div class="name-cell">
+              <span class="full-name">{{ student.firstName }} {{ student.lastName }}</span>
+            </div>
+          </td>
+          <td class="student-email">{{ student.email }}</td>
+          <td>{{ student.age }}</td>
+          <td>{{ student.course }}</td>
+          <td>{{ student.enrollmentDate }}</td>
+          <td>
+            <span class="status-badge" [class.active]="student.status === 'Active'" [class.inactive]="student.status === 'Inactive'">
+              {{ student.status }}
+            </span>
+          </td>
+          <td class="actions-cell">
+            <div class="action-buttons">
+              <button (click)="viewStudent(student.id)" class="btn btn-view" title="View Details">
+                👁️
+              </button>
+              <button (click)="editStudent(student.id)" class="btn btn-edit" title="Edit Student">
+                ✏️
+              </button>
+              <button (click)="deleteStudent(student)" class="btn btn-delete" title="Delete Student">
+                🗑️
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noStudents>
+    <div class="no-students">
+      <div class="no-students-icon">📚</div>
+      <h3>No students found</h3>
+      <p>{{ searchTerm || filterStatus !== 'All' ? 'Try adjusting your search or filters' : 'Start by adding your first student' }}</p>
+    </div>
+  </ng-template>
+</div>
